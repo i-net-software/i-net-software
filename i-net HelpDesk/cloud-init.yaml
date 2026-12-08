@@ -66,7 +66,7 @@ write_files:
     path: /etc/rush.rc
 runcmd:
   # Configure fail2Ban for unwanted logins
-  - printf "[sshd]\nenabled = true\nbanaction = iptables-multiport\nport 522" > /etc/fail2ban/jail.local
+  - printf "[sshd]\nenabled = true\nbanaction = iptables-multiport\nport = 522\n" > /etc/fail2ban/jail.local
   - systemctl enable fail2ban
   # Configure ufw to allow ssh only from VPC and HTTP/S from everywhere
   - ufw allow from 162.55.186.47 to any proto tcp port 522
